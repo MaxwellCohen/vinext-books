@@ -11,7 +11,7 @@ const nitroHost = Boolean(process.env.VERCEL || process.env.NETLIFY || process.e
 export default defineConfig({
   plugins: [
     tailwindcss(),
-    vinext(),
+    vinext({ react: { compiler: true } }),
     nitroHost
       ? nitro()
       : cloudflare({

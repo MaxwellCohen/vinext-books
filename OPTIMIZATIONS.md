@@ -6,6 +6,7 @@ option or official package vinext ships) or **hand-written**.
 | Change | Kind | Where |
 | --- | --- | --- |
 | `'use cache'` + `cacheLife('hours')` on the book list, count and detail queries, so repeat requests skip Postgres | framework feature | `features/book/book-queries.ts` |
+| React Compiler via `vinext({ react: { compiler: true } })` (needs `oxc-transform-react`) | framework feature | `vite.config.ts`, `package.json` |
 | Separate Cloudflare worker `vinext-books-optimized` | config | `cloudflare.config.ts`, `.github/workflows/deploy-cloudflare.yml` |
 
 `'use cache'` does not need `cacheComponents`. With no `--data-cache` adapter

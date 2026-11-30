@@ -14,7 +14,7 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
     },
-    name: 'vinext-books',
+    name: 'vinext-books-optimized',
     observability: { enabled: true },
   }),
 });

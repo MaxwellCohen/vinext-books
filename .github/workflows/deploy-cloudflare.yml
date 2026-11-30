@@ -4,7 +4,7 @@ name: Deploy to Cloudflare
 # Cloudflare Workers Builds, which cannot read the deploy-gate skip markers.
 on:
   push:
-    branches: [main]
+    branches: [optimized]
   workflow_dispatch:
 
 concurrency:
@@ -52,11 +52,11 @@ jobs:
       - name: Build and deploy
         run: pnpm run deploy:cloudflare
       - name: Set runtime secrets
-        run: printf '%s' "$POSTGRES_URL" | pnpm dlx wrangler@4 secret put POSTGRES_URL --name vinext-books
+        run: printf '%s' "$POSTGRES_URL" | pnpm dlx wrangler@4 secret put POSTGRES_URL --name vinext-books-optimized
       - name: Smoke test
         run: |
           for i in 1 2 3 4 5 6; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' https://vinext-books.to-email-max.workers.dev/)
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://vinext-books-optimized.to-email-max.workers.dev/)
             echo "attempt $i: $code"
             [ "$code" = 200 ] && exit 0
             sleep 10
